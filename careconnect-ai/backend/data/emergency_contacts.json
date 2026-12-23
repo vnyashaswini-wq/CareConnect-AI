@@ -1,0 +1,44 @@
+{
+  "IN": {
+    "country": "India",
+    "emergency": "112",
+    "ambulance": "108",
+    "medical_helpline": "104",
+    "note": "National emergency number 112 (Ambulance 108 / 102). CareConnect AI does not place calls automatically."
+  },
+  "US": {
+    "country": "United States",
+    "emergency": "911",
+    "ambulance": "911",
+    "medical_helpline": "988 (Crisis Lifeline)",
+    "note": "Call 911 for life-threatening emergencies. CareConnect AI does not place calls automatically."
+  },
+  "UK": {
+    "country": "United Kingdom",
+    "emergency": "999",
+    "ambulance": "999",
+    "medical_helpline": "111 (NHS non-emergency)",
+    "note": "Call 999 for life-threatening emergencies. CareConnect AI does not place calls automatically."
+  },
+  "AU": {
+    "country": "Australia",
+    "emergency": "000",
+    "ambulance": "000",
+    "medical_helpline": "1800 022 222 (Healthdirect)",
+    "note": "Call 000 for emergencies. CareConnect AI does not place calls automatically."
+  },
+  "CA": {
+    "country": "Canada",
+    "emergency": "911",
+    "ambulance": "911",
+    "medical_helpline": "811 (Health Link)",
+    "note": "Call 911 for emergencies. CareConnect AI does not place calls automatically."
+  },
+  "EU": {
+    "country": "European Union",
+    "emergency": "112",
+    "ambulance": "112",
+    "medical_helpline": "Local health authority",
+    "note": "Call 112 across EU member states. CareConnect AI does not place calls automatically."
+  }
+}

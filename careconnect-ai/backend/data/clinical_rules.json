@@ -1,0 +1,659 @@
+{
+  "version": "1.0.0",
+  "clinician_review_status": "Prototype Decision-Support Ruleset — Requires Local Clinical Governance Approval",
+  "disclaimer": "CareConnect AI provides preliminary urgency suggestions and is not a substitute for professional medical assessment.",
+  "emergency_symptoms": [
+    {
+      "id": "chest_pain",
+      "label": "Chest pain / pressure",
+      "category": "cardiac",
+      "severity_level": "critical",
+      "phrases": [
+        "chest pain",
+        "severe chest pain",
+        "chest pressure",
+        "pressure in chest",
+        "tightness in chest",
+        "chest tightness",
+        "crushing chest",
+        "pain in my chest",
+        "heart pain",
+        "heart attack",
+        "left arm pain with chest",
+        "ఛాతీ నొప్పి",
+        "ఛాతీలో నొప్పి",
+        "ఛాతీ బరువు",
+        "सीने में दर्द",
+        "छाती में दर्द",
+        "सीने में जकड़न",
+        "हार्ट अटैक"
+      ],
+      "escalation": "Seek immediate emergency medical care or call local emergency services right away."
+    },
+    {
+      "id": "difficulty_breathing",
+      "label": "Difficulty breathing",
+      "category": "respiratory",
+      "severity_level": "critical",
+      "phrases": [
+        "difficulty breathing",
+        "trouble breathing",
+        "hard to breathe",
+        "cannot breathe",
+        "cant breathe",
+        "can't breathe",
+        "shortness of breath",
+        "short of breath",
+        "breathless",
+        "gasping",
+        "gasping for air",
+        "struggling to breathe",
+        "sob",
+        "suffocating",
+        "severe wheezing",
+        "శ్వాస తీసుకోవడంలో ఇబ్బంది",
+        "ఊపిరి ఆడటం లేదు",
+        "శ్వాస ఆడటం లేదు",
+        "सांस लेने में तकलीफ",
+        "सांस नहीं आ रही",
+        "दम घुट रहा है",
+        "सांस फूल रही है"
+      ],
+      "escalation": "Immediate airway and respiratory evaluation is required. Contact emergency services now."
+    },
+    {
+      "id": "stroke_signs",
+      "label": "Stroke warning signs",
+      "category": "neurological",
+      "severity_level": "critical",
+      "phrases": [
+        "stroke",
+        "face drooping",
+        "facial drooping",
+        "drooping face",
+        "slurred speech",
+        "cannot speak clearly",
+        "cant speak",
+        "trouble speaking",
+        "sudden confusion",
+        "arm weakness",
+        "one side weak",
+        "one-sided weakness",
+        "half body numb",
+        "sudden vision loss",
+        "పక్షవాతం",
+        "మాట తడబడటం",
+        "ముఖం వంకర",
+        "लकवा",
+        "स्ट्रोक",
+        "बोलने में दिक्कत",
+        "चेहरा टेढ़ा"
+      ],
+      "escalation": "Time-critical neurological warning sign. Call emergency services immediately and note symptom onset time."
+    },
+    {
+      "id": "sudden_weakness",
+      "label": "Sudden severe weakness / paralysis",
+      "category": "neurological",
+      "severity_level": "critical",
+      "phrases": [
+        "sudden weakness",
+        "severe weakness",
+        "cannot move",
+        "cant move my arm",
+        "cant move my leg",
+        "paralysis",
+        "paralyzed",
+        "sudden numbness",
+        "body went limp",
+        "అకస్మాత్తుగా బలహీనత",
+        "చెయ్యి కదలడం లేదు",
+        "अचानक कमजोरी",
+        "हाथ पैर सुन्न"
+      ],
+      "escalation": "Urgent emergency assessment needed for sudden weakness or loss of mobility."
+    },
+    {
+      "id": "unconsciousness",
+      "label": "Unconsciousness / fainting / unresponsiveness",
+      "category": "neurological",
+      "severity_level": "critical",
+      "phrases": [
+        "unconscious",
+        "unresponsive",
+        "passed out",
+        "blacked out",
+        "fainted",
+        "collapse",
+        "collapsed",
+        "not waking up",
+        "loss of consciousness",
+        "స్పృహ కోల్పోయారు",
+        "స్పృహ లేదు",
+        "మూర్ఛపోయారు",
+        "बेहोश",
+        "बेहोशी",
+        "होश में नहीं"
+      ],
+      "escalation": "Check responsiveness and contact emergency services immediately."
+    },
+    {
+      "id": "severe_bleeding",
+      "label": "Severe bleeding",
+      "category": "trauma",
+      "severity_level": "critical",
+      "phrases": [
+        "severe bleeding",
+        "heavy bleeding",
+        "uncontrolled bleeding",
+        "bleeding heavily",
+        "wont stop bleeding",
+        "won't stop bleeding",
+        "coughing blood",
+        "vomiting blood",
+        "blood in stool heavy",
+        "profuse bleeding",
+        "తీవ్ర రక్తస్రావం",
+        "రక్తం ఆగడం లేదు",
+        "बहुत खून बह रहा है",
+        "खून नहीं रुक रहा",
+        "खून की उल्टी"
+      ],
+      "escalation": "Apply direct pressure if safe and seek immediate emergency medical care."
+    },
+    {
+      "id": "severe_allergic_reaction",
+      "label": "Severe allergic reaction (anaphylaxis warning)",
+      "category": "allergy",
+      "severity_level": "critical",
+      "phrases": [
+        "severe allergic reaction",
+        "anaphylaxis",
+        "throat swelling",
+        "swollen throat",
+        "tongue swelling",
+        "swollen tongue",
+        "lips swelling",
+        "swollen face",
+        "throat closing",
+        "allergic reaction cant breathe",
+        "తీవ్ర అలెర్జీ",
+        "గొంతు వాపు",
+        "गले में सूजन",
+        "गंभीर एलर्जी",
+        "जीभ सूज गई"
+      ],
+      "escalation": "Possible airway compromise. Contact emergency services immediately."
+    },
+    {
+      "id": "seizures",
+      "label": "Seizures / convulsions",
+      "category": "neurological",
+      "severity_level": "critical",
+      "phrases": [
+        "seizure",
+        "seizures",
+        "convulsion",
+        "convulsions",
+        "fitting",
+        "epileptic fit",
+        "having a fit",
+        "shaking uncontrollably",
+        "మూర్ఛ",
+        "ఫిట్స్",
+        "दौरा पड़ा",
+        "दौरे पड़ रहे हैं",
+        "मिर्गी का दौरा"
+      ],
+      "escalation": "Keep the person safe from injury and contact emergency services immediately."
+    },
+    {
+      "id": "severe_injury",
+      "label": "Severe injury / major trauma",
+      "category": "trauma",
+      "severity_level": "critical",
+      "phrases": [
+        "severe injury",
+        "head injury",
+        "car accident",
+        "road accident",
+        "major burn",
+        "severe burn",
+        "deep wound",
+        "broken bone exposed",
+        "compound fracture",
+        "stab wound",
+        "gunshot",
+        "fell from height",
+        "తీవ్ర గాయం",
+        "రోడ్డు ప్రమాదం",
+        "తలకు గాయం",
+        "गंभीर चोट",
+        "सिर में चोट",
+        "सड़क दुर्घटना"
+      ],
+      "escalation": "Potential major trauma. Do not move unnecessarily and contact emergency services."
+    }
+  ],
+  "urgent_symptoms": [
+    {
+      "id": "high_fever",
+      "label": "High or persistent fever",
+      "category": "infectious",
+      "phrases": [
+        "high fever",
+        "persistent fever",
+        "fever for days",
+        "103 fever",
+        "104 fever",
+        "burning up",
+        "fever with chills",
+        "fever and shivering",
+        "తీవ్ర జ్వరం",
+        "చలి జ్వరం",
+        "तेज बुखार",
+        "लगातार बुखार"
+      ]
+    },
+    {
+      "id": "persistent_vomiting",
+      "label": "Persistent vomiting or severe diarrhea",
+      "category": "gastrointestinal",
+      "phrases": [
+        "persistent vomiting",
+        "cant keep fluids down",
+        "vomiting repeatedly",
+        "severe diarrhea",
+        "dehydration",
+        "severe vomiting",
+        "వాంతులు ఆగడం లేదు",
+        "लगातार उल्टी",
+        "गंभीर दस्त"
+      ]
+    },
+    {
+      "id": "severe_abdominal_pain",
+      "label": "Severe abdominal pain",
+      "category": "gastrointestinal",
+      "phrases": [
+        "severe abdominal pain",
+        "severe stomach pain",
+        "sharp stomach pain",
+        "intense belly pain",
+        "lower right pain",
+        "abdominal cramps severe",
+        "తీవ్ర కడుపు నొప్పి",
+        "तेज पेट दर्द"
+      ]
+    },
+    {
+      "id": "dizziness_vertigo",
+      "label": "Significant dizziness or lightheadedness",
+      "category": "neurological",
+      "phrases": [
+        "very dizzy",
+        "severe dizziness",
+        "spinning head",
+        "vertigo",
+        "lightheaded",
+        "about to faint",
+        "near fainting",
+        "తీవ్ర తలతిరుగుడు",
+        "चक्कर आ रहे हैं"
+      ]
+    },
+    {
+      "id": "severe_headache",
+      "label": "Severe or worsening headache",
+      "category": "neurological",
+      "phrases": [
+        "severe headache",
+        "worst headache",
+        "migraine severe",
+        "pounding headache",
+        "blinding headache",
+        "stiff neck",
+        "తీవ్ర తలనొప్పి",
+        "तेज सिरदर्द"
+      ]
+    },
+    {
+      "id": "moderate_breathing",
+      "label": "Persistent cough or mild wheezing",
+      "category": "respiratory",
+      "phrases": [
+        "persistent cough",
+        "worsening cough",
+        "wheezing",
+        "asthma flare",
+        "chest congestion",
+        "coughing for days",
+        "ఆగని దగ్గు",
+        "लगातार खांसी"
+      ]
+    },
+    {
+      "id": "swelling_or_infection",
+      "label": "Spreading swelling, rash, or wound redness",
+      "category": "dermatological",
+      "phrases": [
+        "spreading rash",
+        "painful swelling",
+        "swollen leg",
+        "infected wound",
+        "pus from wound",
+        "red hot skin",
+        "వాపు మరియు నొప్పి",
+        "संक्रमित घाव",
+        "तेज सूजन"
+      ]
+    },
+    {
+      "id": "palpitations",
+      "label": "Racing heartbeat / palpitations",
+      "category": "cardiac",
+      "phrases": [
+        "palpitations",
+        "heart racing",
+        "fast heartbeat",
+        "irregular heartbeat",
+        "pounding heart",
+        "గుండె దడ",
+        "दिल की धड़कन तेज"
+      ]
+    },
+    {
+      "id": "moderate_injury",
+      "label": "Sprain, fracture suspicion, or moderate cut",
+      "category": "trauma",
+      "phrases": [
+        "twisted ankle",
+        "sprain",
+        "cant walk",
+        "suspected fracture",
+        "moderate cut",
+        "burn blister",
+        "minor head bump",
+        "మోకాలు నొప్పి",
+        "मोच"
+      ]
+    },
+    {
+      "id": "urinary_or_back_pain",
+      "label": "Painful urination or severe back pain",
+      "category": "general",
+      "phrases": [
+        "painful urination",
+        "burning urination",
+        "blood in urine",
+        "severe back pain",
+        "kidney pain",
+        "flank pain",
+        "మూత్రంలో మంట",
+        "पेशाब में जलन"
+      ]
+    }
+  ],
+  "non_urgent_symptoms": [
+    {
+      "id": "mild_cold",
+      "label": "Mild cold or runny nose",
+      "category": "respiratory",
+      "phrases": [
+        "mild cold",
+        "common cold",
+        "runny nose",
+        "stuffy nose",
+        "sneezing",
+        "nasal congestion",
+        "జలుబు",
+        "జుకామ్",
+        "जुकाम",
+        "सर्दी"
+      ]
+    },
+    {
+      "id": "mild_cough",
+      "label": "Mild occasional cough",
+      "category": "respiratory",
+      "phrases": [
+        "mild cough",
+        "dry cough",
+        "slight cough",
+        "tickle in throat",
+        "తేలికపాటి దగ్గు",
+        "हल्की खांसी"
+      ]
+    },
+    {
+      "id": "mild_sore_throat",
+      "label": "Mild sore throat",
+      "category": "ent",
+      "phrases": [
+        "mild sore throat",
+        "scratchy throat",
+        "sore throat",
+        "గొంతు నొప్పి",
+        "गले में खराश"
+      ]
+    },
+    {
+      "id": "mild_headache",
+      "label": "Mild headache",
+      "category": "neurological",
+      "phrases": [
+        "mild headache",
+        "slight headache",
+        "minor headache",
+        "headache",
+        "తేలికపాటి తలనొప్పి",
+        "తలనొప్పి",
+        "हल्का सिरदर्द",
+        "सिरदर्द"
+      ]
+    },
+    {
+      "id": "mild_fever",
+      "label": "Low-grade fever",
+      "category": "infectious",
+      "phrases": [
+        "mild fever",
+        "low grade fever",
+        "slight fever",
+        "fever",
+        "జ్వరం",
+        "बुखार"
+      ]
+    },
+    {
+      "id": "mild_fatigue",
+      "label": "Mild fatigue or body ache",
+      "category": "general",
+      "phrases": [
+        "mild fatigue",
+        "tired",
+        "fatigue",
+        "body ache",
+        "mild body pain",
+        "muscle soreness",
+        "అలసట",
+        "ఒళ్ళు నొప్పులు",
+        "थकान",
+        "बदन दर्द"
+      ]
+    },
+    {
+      "id": "mild_gi",
+      "label": "Mild nausea or indigestion",
+      "category": "gastrointestinal",
+      "phrases": [
+        "mild nausea",
+        "indigestion",
+        "acidity",
+        "heartburn",
+        "upset stomach",
+        "mild stomach ache",
+        "అజీర్ణం",
+        "गैस",
+        "एसिडिटी"
+      ]
+    },
+    {
+      "id": "mild_skin",
+      "label": "Mild itching or minor rash",
+      "category": "dermatological",
+      "phrases": [
+        "mild rash",
+        "itching",
+        "dry skin",
+        "insect bite",
+        "minor scrape",
+        "minor cut",
+        "దురద",
+        "खुजली"
+      ]
+    },
+    {
+      "id": "mild_eye_ear",
+      "label": "Mild eye strain or ear discomfort",
+      "category": "ent",
+      "phrases": [
+        "eye strain",
+        "itchy eyes",
+        "mild ear ache",
+        "ear pain",
+        "చెవి నొప్పి",
+        "आंखों में जलन"
+      ]
+    }
+  ],
+  "synonyms": {
+    "sob": "shortness of breath",
+    "breathlessness": "difficulty breathing",
+    "breathless": "difficulty breathing",
+    "dyspnea": "difficulty breathing",
+    "can't breathe": "cannot breathe",
+    "cant breathe": "cannot breathe",
+    "cp": "chest pain",
+    "angina": "chest pain",
+    "tummy pain": "stomach pain",
+    "belly ache": "stomach pain",
+    "temp": "fever",
+    "temperature": "fever",
+    "pyrexia": "fever",
+    "throwing up": "vomiting",
+    "puking": "vomiting",
+    "loopy": "dizziness",
+    "woozy": "dizziness",
+    "light headed": "lightheaded",
+    "blackout": "unconscious",
+    "fits": "seizures",
+    "hives with swelling": "throat swelling",
+    "bleeding a lot": "heavy bleeding"
+  },
+  "typo_corrections": {
+    "chset": "chest",
+    "ches": "chest",
+    "pian": "pain",
+    "brething": "breathing",
+    "breathng": "breathing",
+    "breahing": "breathing",
+    "fevr": "fever",
+    "feevr": "fever",
+    "headach": "headache",
+    "hedache": "headache",
+    "dizines": "dizziness",
+    "dizzynes": "dizziness",
+    "vomting": "vomiting",
+    "vommiting": "vomiting",
+    "seizur": "seizure",
+    "siezure": "seizure",
+    "bleedng": "bleeding",
+    "unconcious": "unconscious",
+    "unconsious": "unconscious",
+    "alergy": "allergic",
+    "allregic": "allergic",
+    "strok": "stroke",
+    "sweling": "swelling",
+    "weakeness": "weakness",
+    "weaknes": "weakness",
+    "couhg": "cough",
+    "coughing": "cough",
+    "stomachache": "stomach ache"
+  },
+  "negation_markers": [
+    "no ",
+    "not ",
+    "none ",
+    "never ",
+    "without ",
+    "denies ",
+    "denied ",
+    "don't have ",
+    "dont have ",
+    "do not have ",
+    "doesn't have ",
+    "no longer ",
+    "stopped having ",
+    "gone away",
+    "ruled out ",
+    "free of ",
+    "negative for ",
+    "లేదు",
+    "కాదు",
+    "नहीं है",
+    "नहीं हो रहा",
+    "बंद हो गया"
+  ],
+  "severity_keywords": {
+    "severe": [
+      "severe",
+      "extreme",
+      "intense",
+      "unbearable",
+      "excruciating",
+      "worst",
+      "crushing",
+      "terrible",
+      "very bad",
+      "acute",
+      "sudden",
+      "uncontrolled",
+      "heavy",
+      "తీవ్రమైన",
+      "తీవ్ర",
+      "చాలా",
+      "गंभीर",
+      "बहुत तेज",
+      "असहनीय"
+    ],
+    "moderate": [
+      "moderate",
+      "persistent",
+      "worsening",
+      "constant",
+      "continuous",
+      "getting worse",
+      "uncomfortable",
+      "strong",
+      "significant",
+      "మధ్యస్థ",
+      "लगातार"
+    ],
+    "mild": [
+      "mild",
+      "slight",
+      "minor",
+      "light",
+      "little",
+      "manageable",
+      "occasional",
+      "low grade",
+      "low-grade",
+      "తేలికపాటి",
+      "కొంచెం",
+      "हल्का",
+      "थोड़ा"
+    ]
+  }
+}

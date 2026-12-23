@@ -1,0 +1,149 @@
+[
+  {
+    "id": "scenario-1",
+    "number": 1,
+    "title": "Critical Cardiac / Respiratory Alert",
+    "description": "Severe chest pain and difficulty breathing requiring immediate escalation and alert generation.",
+    "expected_priority": "RED",
+    "category": "Emergency Detection",
+    "patient": {
+      "name": "Demo Patient – Aarav Mehta",
+      "age": 58,
+      "gender": "Male",
+      "symptoms": "Severe chest pain radiating to left arm and difficulty breathing",
+      "symptom_duration": "20 minutes",
+      "symptom_severity": "severe",
+      "existing_conditions": "Hypertension",
+      "preferred_language": "en"
+    }
+  },
+  {
+    "id": "scenario-2",
+    "number": 2,
+    "title": "Urgent Persistent Symptoms",
+    "description": "High persistent fever with chills and repeated vomiting needing prompt clinical assessment.",
+    "expected_priority": "YELLOW",
+    "category": "Urgent Triage",
+    "patient": {
+      "name": "Demo Patient – Priya Nair",
+      "age": 34,
+      "gender": "Female",
+      "symptoms": "High fever for 3 days with chills and persistent vomiting",
+      "symptom_duration": "3 days",
+      "symptom_severity": "moderate",
+      "existing_conditions": "None reported",
+      "preferred_language": "en"
+    }
+  },
+  {
+    "id": "scenario-3",
+    "number": 3,
+    "title": "Mild Non-Urgent Symptoms",
+    "description": "Mild cold and occasional dry cough without emergency warning signs.",
+    "expected_priority": "GREEN",
+    "category": "Low Urgency",
+    "patient": {
+      "name": "Demo Patient – Rohan Verma",
+      "age": 26,
+      "gender": "Male",
+      "symptoms": "Mild cold, runny nose, and slight occasional cough with no chest pain or breathing trouble",
+      "symptom_duration": "2 days",
+      "symptom_severity": "mild",
+      "existing_conditions": "None",
+      "preferred_language": "en"
+    }
+  },
+  {
+    "id": "scenario-4",
+    "number": 4,
+    "title": "Multi-Turn Context Tracking",
+    "description": "Symptoms unfold across multiple chat messages so the assistant retains context from Turn 1.",
+    "expected_priority": "RED",
+    "category": "Conversational AI",
+    "messages": [
+      "I am experiencing chest pain and difficulty breathing.",
+      "It started 20 minutes ago and feels very severe.",
+      "I also feel dizzy right now."
+    ],
+    "patient": {
+      "name": "Demo Patient – Kavita Reddy",
+      "age": 52,
+      "gender": "Female",
+      "preferred_language": "en"
+    }
+  },
+  {
+    "id": "scenario-5",
+    "number": 5,
+    "title": "AWS Unavailable Fallback",
+    "description": "Demonstrates seamless Local NLP Demo Mode when Amazon Bedrock and Lex V2 are unavailable.",
+    "expected_priority": "YELLOW",
+    "category": "Cloud Resilience",
+    "simulate_aws_unavailable": true,
+    "patient": {
+      "name": "Demo Patient – Sameer Khan",
+      "age": 41,
+      "gender": "Male",
+      "symptoms": "Severe abdominal pain and moderate dizziness since morning",
+      "symptom_duration": "6 hours",
+      "symptom_severity": "moderate",
+      "existing_conditions": "None reported",
+      "preferred_language": "en"
+    }
+  },
+  {
+    "id": "scenario-6",
+    "number": 6,
+    "title": "SMTP Email Failure Handling",
+    "description": "Triggers a critical alert while simulating an SMTP failure so the alert stays visible with recorded delivery failure.",
+    "expected_priority": "RED",
+    "category": "Alert Reliability",
+    "simulate_smtp_failure": true,
+    "patient": {
+      "name": "Demo Patient – Ananya Iyer",
+      "age": 63,
+      "gender": "Female",
+      "symptoms": "Sudden face drooping, slurred speech, and arm weakness",
+      "symptom_duration": "15 minutes",
+      "symptom_severity": "severe",
+      "existing_conditions": "Atrial fibrillation (demo)",
+      "preferred_language": "en"
+    }
+  },
+  {
+    "id": "scenario-7",
+    "number": 7,
+    "title": "Negation & Context Retraction",
+    "description": "Patient mentions a symptom then clearly denies it in a follow-up message.",
+    "expected_priority": "GREEN",
+    "category": "NLP Negation",
+    "messages": [
+      "I have a mild headache and sore throat.",
+      "Actually no chest pain and no difficulty breathing, I am breathing fine."
+    ],
+    "patient": {
+      "name": "Demo Patient – Vikram Joshi",
+      "age": 29,
+      "gender": "Male",
+      "preferred_language": "en"
+    }
+  },
+  {
+    "id": "scenario-8",
+    "number": 8,
+    "title": "Incomplete Information Review",
+    "description": "Vague report without enough symptom detail routes safely to GREY – Needs Clinician Review.",
+    "expected_priority": "GREY",
+    "category": "Clinical Safety",
+    "patient": {
+      "name": "Demo Patient – Meera Das",
+      "age": 38,
+      "gender": "Female",
+      "symptoms": "Not feeling well lately",
+      "symptom_duration": "",
+      "symptom_severity": "",
+      "existing_conditions": "",
+      "preferred_language": "en"
+    }
+  }
+]

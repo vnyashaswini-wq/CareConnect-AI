@@ -1,0 +1,40 @@
+{
+  "is_demo_data": true,
+  "label": "Simulated Demo Hospital Capacity Data (Not Live)",
+  "departments": [
+    {
+      "name": "Emergency & Resuscitation",
+      "total_beds": 18,
+      "occupied_beds": 13,
+      "on_duty_doctors": 4,
+      "status": "High Load"
+    },
+    {
+      "name": "Urgent Triage Bay",
+      "total_beds": 24,
+      "occupied_beds": 15,
+      "on_duty_doctors": 5,
+      "status": "Available"
+    },
+    {
+      "name": "Cardiac Observation Unit",
+      "total_beds": 12,
+      "occupied_beds": 9,
+      "on_duty_doctors": 3,
+      "status": "Monitoring"
+    },
+    {
+      "name": "General Outpatient Care",
+      "total_beds": 30,
+      "occupied_beds": 14,
+      "on_duty_doctors": 6,
+      "status": "Available"
+    }
+  ],
+  "equipment": [
+    { "name": "Ventilators", "available": 7, "total": 16 },
+    { "name": "ECG Monitors", "available": 9, "total": 20 },
+    { "name": "Ambulances Ready", "available": 3, "total": 5 },
+    { "name": "Triage Nurses On Shift", "available": 11, "total": 14 }
+  ]
+}

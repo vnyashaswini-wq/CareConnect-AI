@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    @apply bg-[#F8FAFC] text-[#1E293B] dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200;
+  }
+}
+
+.pastel-mesh {
+  background:
+    radial-gradient(at 10% 15%, rgba(196, 181, 253, 0.45) 0px, transparent 50%),
+    radial-gradient(at 88% 12%, rgba(186, 230, 253, 0.5) 0px, transparent 50%),
+    radial-gradient(at 82% 85%, rgba(251, 207, 232, 0.35) 0px, transparent 50%),
+    radial-gradient(at 18% 88%, rgba(167, 243, 208, 0.35) 0px, transparent 50%),
+    #F8FAFC;
+}
+
+.dark .pastel-mesh {
+  background:
+    radial-gradient(at 10% 15%, rgba(139, 92, 246, 0.22) 0px, transparent 50%),
+    radial-gradient(at 88% 12%, rgba(56, 189, 248, 0.16) 0px, transparent 50%),
+    radial-gradient(at 82% 85%, rgba(236, 72, 153, 0.12) 0px, transparent 50%),
+    radial-gradient(at 18% 88%, rgba(16, 185, 129, 0.12) 0px, transparent 50%),
+    #020617;
+}
+
+.glass-card {
+  @apply bg-white/80 dark:bg-slate-900/75 backdrop-blur-xl border border-white/70 dark:border-slate-800/80 shadow-soft;
+}
+
+.gradient-btn {
+  background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 55%, #38BDF8 100%);
+}
+
+.gradient-btn:hover {
+  filter: brightness(1.05);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-violet-200 dark:bg-slate-700 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-violet-300 dark:bg-slate-600;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
